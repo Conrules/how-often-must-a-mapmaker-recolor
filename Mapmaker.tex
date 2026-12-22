@@ -1,0 +1,315 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{enumitem}
+\setlist[itemize]{topsep=4pt plus 1pt minus 1pt,parsep=0pt,partopsep=1pt,itemsep=3pt plus 1pt minus 1pt}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{booktabs,array,needspace,xurl,tabularx,multirow}
+\usepackage{xcolor,tikz}
+\usetikzlibrary{arrows.meta,calc,backgrounds,positioning,fit,decorations.pathreplacing}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{2}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{question}[theorem]{Question}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{observation}[theorem]{Observation}
+\newtheorem{remark}[theorem]{Remark}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\setlength{\tabcolsep}{4pt}
+\AtBeginEnvironment{table}{\small}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+\definecolor{ink}{gray}{0}
+\definecolor{navy}{gray}{0.05}
+\definecolor{muted}{gray}{0.28}
+\definecolor{linecolor}{gray}{0.35}
+\definecolor{teal}{RGB}{24,83,100}
+\definecolor{water}{RGB}{235,242,244}
+\definecolor{ember}{RGB}{151,55,38}
+\providecommand{\Doi}[2]{\href{https://doi.org/#1}{\emph{#2}}}
+\providecommand{\capt}[2]{\par\nobreak\smallskip{\centering\small\textbf{#1.} #2\par}\medskip}
+\definecolor{peach}{RGB}{251,235,225}
+\newcommand{\key}[1]{\par\smallskip\noindent\textbf{#1.}\enspace}
+\newcommand{\sn}[1]{\textbf{#1}}
+\newcommand{\figline}{\par\smallskip}
+\setlist{leftmargin=2em,itemsep=3pt,parsep=1pt,topsep=4pt}
+
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ie}{\textit{i.e.}\ }
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\newcommand{\card}[1]{\lvert#1\rvert}
+\newcommand{\set}[1]{\{#1\}}
+\newcommand{\Ham}{\operatorname{dist}_{\rm H}}
+\newcommand{\dd}{\mathop{\rm d}\nolimits}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\edge}{\operatorname{e}}
+\newcommand{\bin}{\{0,1\}}
+
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\ind}{\boldsymbol 1}
+\newcommand{\ord}[1]{\lvert V(#1)\rvert}
+\newcommand{\size}[1]{\lvert E(#1)\rvert}
+\newcommand{\JT}[2]{\bibitem{JT} T.~R. Jensen and B. Toft, \emph{Graph Coloring Problems}, Wiley, 1995, \Doi{10.1002/9781118032497.ch#1}{Chapter~#1}, #2.}
+\tikzset{vtx/.style={circle,fill=navy,inner sep=2.05pt},hot/.style={circle,fill=ember,inner sep=2.25pt},cold/.style={circle,fill=teal,inner sep=2.25pt},edge/.style={line width=.85pt,draw=navy},col/.style={line width=1.05pt,draw=teal},imp/.style={line width=1.05pt,draw=ember},lab/.style={font=\small\sffamily,text=navy},group/.style={rounded corners=2.4pt,draw=teal,fill=water,inner sep=4pt},txt/.style={font=\small\sffamily\bfseries,text=teal}}
+
+\newcommand{\rate}{\lambda_{k,s}}
+\newcommand{\ans}{A_{k,m}(n)}
+\newcommand{\EE}{\mathbb E}
+
+\begin{document}
+
+\paperheading{How Often Must a Mapmaker Recolor?}{How Often Must a Mapmaker Recolor?}
+
+\paperabstract{In the local coloring game of Beigel and Gasarch, an explorer reveals an increasing sequence of $k$-colorable graphs. After each round a mapmaker must color the same $n$ vertices so that the coloring extends to the current graph. For every fixed $m\ge k\ge3$, we determine the exponential growth rate of the number of distinct answers that the explorer can force when the mapmaker has $m$ colors. In particular, $2k-1$ is the least number of colors for which this number of answers is polynomially bounded in $n$. We also determine the maximum number of proper $k$-colorings of a graph with given order and independence number.}{coloring game, recoloring, precoloring extension, independence number}
+
+\section{Introduction}
+Beigel and Gasarch~\cite[Sections~3 and~7]{BG} introduced the local coloring game and asked what happens if the mapmaker has extra colors. Jensen and Toft~\cite[Problem 17.13]{JT} recorded the question as a coloring extension game. Fix $3\le k\le n$. In the first round the graph consists of $n$ isolated, labeled vertices $T$. Each subsequent graph is a finite $k$-colorable supergraph of the preceding one. In particular the explorer may add edges between old vertices.
+
+For a positive integer $p$, let $[p]=\{1,\dots,p\}$. Fix $m\ge k$. In each round the mapmaker gives a coloring $c:T\to[m]$ that extends to a proper $m$-coloring of the current graph. The mapmaker may change the colors of the other vertices without changing the answer. Two answers are identified if they give the same partition of $T$. Let $N(k,n)$ be the number of partitions of $T$ into at most $k$ classes. Let $\ans$ be the least number of distinct answers the mapmaker can guarantee to use over the entire play.
+
+\begin{proposition}\label{win}
+If $m>k$, then $\ans\le N(k,n-1)<N(k,n)\le N(m,n)$.
+\end{proposition}
+\begin{proof}
+Take any proper $k$-coloring of the current graph and recolor a fixed terminal with a fresh color. The other $n-1$ terminals determine the answer. To see strictness, append the last terminal to the class of the first. This injects the smaller set of partitions into the larger and misses every partition in which the last terminal stands alone.
+\end{proof}
+
+Beigel and Gasarch~\cite{BG} proved that the explorer can force all $N(k,n)$ answers when $m=k$. Thus one extra color suffices for the mapmaker to use fewer than $N(m,n)$ answers, as required in the formulation of Jensen and Toft~\cite{JT}, and even fewer than $N(k,n)$. Can the explorer still force exponentially many answers?
+
+Equivalently, we may count how often the mapmaker must change the answer. Clearly, $\ans$ distinct answers require at least $\ans-1$ changes. Conversely, the mapmaker can simulate an optimal strategy on the sequence of revealed graphs, retaining the current answer until it no longer extends and then giving the answer of the simulated strategy. Since each graph contains all earlier graphs, a discarded answer can never extend again. This gives at most $\ans-1$ changes.
+
+In this paper, we determine the exponential growth rate of $\ans$. For $0\le d\le p$ write $(p)_d=p!/(p-d)!$. For $1\le s\le k-2$, put
+\[
+  \rate=\max_{1\le d\le k-s} (k)_d^{1/(s+d)}.
+\]
+
+\begin{theorem}\label{rate}
+Let $k,m$ be fixed with $3\le k\le m$. In the local coloring game,
+\[
+\lim_{n\to\infty} \ans^{1/n}
+  =\begin{cases}
+      k & m=k,\\
+      \lambda_{k,m-k} & k<m\le 2k-2,\\
+      1 & m\ge 2k-1.
+    \end{cases}
+\]
+More precisely, for $m=k+s$ with $1\le s\le k-2$ and any $1\le d\le k-s$,
+\begin{equation}\label{bounds}
+ \frac{1-1/k}{(m)_k}\,((k)_d)^{\lfloor n/(s+d)\rfloor}
+ \ \le\ \ans\ \le\ \left(1+\binom n2\right)\rate^{\,n}.
+\end{equation}
+For $m=2k-1$ the upper bound is $1+\binom n2+\binom nk$. For $m\ge 2k$ it is $1+\binom n2$.
+\end{theorem}
+
+To see how the limit follows, note that every partition of $T$ into at most $k$ parts corresponds to between one and $k!$ maps from $T$ to $[k]$. Hence $k^n/k!\le A_{k,k}(n)=N(k,n)\le k^n$. If $1\le s\le k-2$, choose $d$ attaining the maximum in the definition of $\rate$ and take $n$th roots in~\eqref{bounds}. For $m\ge 2k-1$, the stated polynomial bounds and $\ans\ge1$ give the limit. As $\rate\ge k^{1/(s+1)}>1$, the transition occurs at $m=2k-1$.
+
+
+\begin{table}[htbp]
+\centering
+\begin{tabular}{@{}crclc@{}}
+\toprule
+$k$ & $m$ & maximizing $d$ & block size $s+d$ & exponential rate\\
+\midrule
+3 & 4 & 2 & 3 & $6^{1/3}$\\
+4 & 5 & 2 & 3 & $12^{1/3}$\\
+4 & 6 & 2 & 4 & $12^{1/4}$\\
+5 & 6 & 3 & 4 & $60^{1/4}$\\
+5 & 7 & 3 & 5 & $60^{1/5}$\\
+5 & 8 & 2 & 5 & $20^{1/5}$\\
+\bottomrule
+\end{tabular}
+\caption{The best block in the explorer's strategy can be smaller than a $k$-clique. When $k=4$ and $m=5$, triangles give the best rate.}
+\end{table}
+
+The same factor $(k)_d$ arises in the two strategies for different reasons. The mapmaker uses the $s$ extra colors on a largest $s$-colorable subset of $T$. On the remaining vertices we bound the number of colorings in terms of the independence number. The extremal graphs for this bound are disjoint unions of cliques, and a clique of order $d$ has $(k)_d$ colorings. For the reverse inequality, the explorer divides the terminals into cliques of order $s+d$. Once an injection from $[k]$ into $[m]$ is fixed, an answer determines at least $d$ distinct symbols in each clique. The same injection works for all cliques.
+
+The rules allow arbitrarily many new vertices in each round. It is also important that the explorer may join terminals. If $T$ had to remain independent, the mapmaker could give all terminals the same extra color in every round.
+
+\section{The Number of Colorings with a Given Independence Number}
+Write $P_F(k)$ for the number of proper labeled $k$-colorings of $F$. Let $g$ be the linear interpolation on $[0,k]$ of the values $g(j)=\log (k)_j$ at integer $j$. Its slopes $\log k,\log(k-1),\ldots,\log 1$ decrease strictly. We use the greedy coloring argument of Fox, He and Manners~\cite{FHM}, averaging over all vertex orders.
+
+\begin{lemma}\label{count}
+Let $F$ be a $k$-colorable graph of order $r>0$ and independence number $a$. Then
+\[
+    \log P_F(k)\le a\,g(r/a).
+\]
+Equality holds precisely for the disjoint union of $a$ cliques whose orders differ by at most one.
+\end{lemma}
+\begin{proof}
+Fix a proper $k$-coloring $c$ and let $d_v$ be the number of distinct colors in the closed neighborhood of $v$. For each ordering of the $k$ colors, take all vertices whose color comes first among the colors in their closed neighborhoods. These vertices form an independent set, since the colors of two adjacent vertices cannot both precede each other. Each $v$ is selected in a fraction $\frac{1}{d_v}$ of the orders. Averaging gives
+\begin{equation}\label{reciprocal}
+ B=\sum_{v\in V(F)}\frac{1}{d_v}\le a.
+\end{equation}
+
+For each ordering $\pi$ of $V(F)$, color the vertices successively in this order. Give the empty coloring weight one. At each vertex divide the weight of each partial coloring equally among its proper extensions to this vertex, discarding the weight if no extension exists. Let $q_v$ denote the number of available colors when the preceding vertices are colored according to $c$. Then the weight of $c$ is $w_\pi(c)=\prod_v q_v^{-1}$, and $\sum_c w_\pi(c)\le1$.
+
+For each color on the neighbors of $v$, choose one neighbor of that color. In a fraction $\frac{1}{d_v}$ of the orders, $v$ has rank $j$ among itself and the $d_v-1$ chosen neighbors, for each $j\in[d_v]$. In such an order at least $j-1$ distinct colors are unavailable at $v$. Writing $\EE_\pi$ for the average over all orders, we obtain
+\[
+  \EE_\pi \log q_v\le \frac{1}{d_v}\sum_{j=1}^{d_v}\log(k-j+1)=\frac{g(d_v)}{d_v}.
+\]
+By concavity of $g$ with weights $\frac{1}{B d_v}$,
+\[
+ -\EE_\pi\log w_\pi(c)\le \sum_v\frac{g(d_v)}{d_v}
+      \le B\,g(r/B)\le a\,g(r/a).
+\]
+The last inequality follows from~\eqref{reciprocal} since $g(0)=0$ and hence $g(x)/x$ is nonincreasing for $x>0$. By the arithmetic-geometric mean inequality, $\EE_\pi w_\pi(c)\ge\exp(-a\,g(r/a))$. Summing over $c$ gives $P_F(k)\exp(-a\,g(r/a))\le1$, as desired.
+
+If a neighbor color repeats at any vertex in a proper coloring, the rank estimate is strict for that coloring. Another neighbor of that color can occur before $v$ while all chosen representatives occur after it. Equality therefore requires $\Delta(F)\le k-1$ and distinct neighbor colors in every proper $k$-coloring. Any two nonadjacent neighbors of a vertex could then be given the same color and the coloring extended greedily, a contradiction. Hence each neighborhood is a clique. It follows that each component is a clique, since otherwise a shortest path between two nonadjacent vertices would contain an induced path of length two. There are $a$ of them. Moving a vertex from a clique of size $u$ to one of size $v\le u-2$ multiplies the count by $(k-v)/(k-u+1)>1$. The balanced orders attain the bound by the definition of $g$.
+\end{proof}
+
+\section{The Mapmaker's Strategy}
+\subsection{The exponential upper bound}
+Suppose $m=k+s$ with $1\le s\le k-2$. Consider an interval of rounds during which the graph $F$ induced by the terminals stays fixed. Choose a largest subset $U\subseteq T$ for which $F[U]$ is $s$-colorable. Use a fixed coloring with $s$ new colors on $U$. On every other vertex retain a proper $k$-coloring of the full current graph, chosen afresh whenever necessary. Disjoint palettes ensure properness.
+
+Let $R=T\setminus U$ and $r=|R|$. If $r=0$, the mapmaker needs only one answer on this interval. Otherwise
+\begin{equation}\label{left}
+ r\le \frac{k-s}{k}\,n,\qquad
+ \alpha(F[R])\le\frac{n-r}{s}.
+\end{equation}
+The first estimate follows by taking the largest $s$ classes of any proper $k$-coloring of $F$. For the second, a smallest class in the fixed $s$-coloring of $U$ has at most $\frac{n-r}{s}$ vertices. Replacing it by a larger independent set in $R$ would contradict the choice of $U$.
+
+At most $P_{F[R]}(k)$ answers arise on this interval. As $a\,g(r/a)$ is nondecreasing in $a$, \textbf{Lemma~\ref{count}} and \eqref{left} give, with $x=sr/(n-r)\le k-s$,
+\[
+   \log P_{F[R]}(k) \le \frac{n-r}{s} g(x)
+        =n\frac{g(x)}{s+x}\le n\log\rate.
+\]
+Indeed the ratio of a linear function to a positive linear function takes its maximum at an endpoint of each interval between consecutive integers. There are at most $1+\binom n2$ intervals, proving the upper bound in \eqref{bounds}.
+
+\subsection{A polynomial bound with \texorpdfstring{$2k-1$}{2k-1} colors}
+Record the edges within $T$ and the $k$-subsets of $T$ having a common neighbor outside $T$. Both records only grow. At the start and after each increase choose a proper $k$-coloring of the whole graph and retain its restriction $c$ to $T$.
+
+Until the records change, $c$ remains proper on $T$. No outside vertex can see all $k$ colors of $c$ among its terminal neighbors. Otherwise one terminal of each color would give a previously recorded $k$-set. Its earlier common neighbor would have had no available color when $c$ was chosen.
+
+Partition the outside vertices into $k$ independent sets using a current $k$-coloring. Give $k-1$ of the sets distinct fresh colors. Each vertex in the remaining set can independently take an old color absent from its terminal neighbors. This extends $c$ with $2k-1$ colors. There are at most $1+\binom n2+\binom nk$ answers. With $2k$ colors one can always use a disjoint palette outside $T$ and record only terminal edges.
+
+For comparison, the explorer has a linear lower bound for every fixed $m$. As long as more than $m$ isolated terminals remain, the explorer can join two of the same color. This produces a matching and permanently rules out the last answer. It gives at least $1+\max\{0,\lceil(n-m)/2\rceil\}$ answers.
+
+\section{The Explorer's Strategy}
+For a finite nonempty index set $S$, let $K_k^S$ have vertex set $[k]^S$, with two words adjacent if they differ in every coordinate. Every coordinate gives a proper $k$-coloring.
+
+\begin{lemma}\label{decode}
+Let $k\le m\le2k-2$. For any proper $m$-coloring $f$ of $K_k^S$ there are a coordinate $\sigma\in S$ and an injection $\phi:[k]\longrightarrow[m]$ such that
+\begin{equation}\label{pin}
+    f(z)=\phi(a)\quad\Longrightarrow\quad z_\sigma=a .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Regard $f$ as a coloring with $2k-2$ colors, allowing unused colors. By Brakensiek and Guruswami~\cite[Lemma 3.7]{BrG}, after ignoring $k-2$ output colors, the value of $f$ on the remaining domain is a function of one coordinate $\sigma$. Each slice $z_\sigma=a$ thus uses at most $k-1$ colors.
+
+Suppose that every color used on this slice occurs also off the slice. Take one such outside word for each color. There are at most $k-1$ words. In each other coordinate choose a value avoiding all of their entries. Together with the prescribed value $a$ this gives a word on the slice adjacent to all the selected words, which is impossible. Hence the slice has a color used exclusively on it. These actual colors are distinct across slices and give $\phi$.
+\end{proof}
+
+\begin{proof}[Proof of the lower bound in~\eqref{bounds}]
+Fix $m=k+s$ with $1\le s\le k-2$, choose $1\le d\le k-s$, and put
+\[
+ b=s+d,\qquad r=\lfloor n/b\rfloor .
+\]
+Choose $r$ disjoint blocks of $b$ terminals. Ignore the remaining isolated terminals. Let $\Omega$ consist of all assignments of symbols from $[k]$ to the chosen terminals that are injective on each block. Thus $|\Omega|=((k)_b)^r$. Start with $S=\Omega$.
+
+Whenever $|S|>|\Omega|/k$, append a fresh copy of $K_k^S$, identifying each chosen terminal $v$ with its signature
+\[
+     z(v)=(\sigma(v))_{\sigma\in S}.
+\]
+These signatures are distinct. Within a block the symbols always differ. Two terminals from different blocks agree on precisely $|\Omega|/k$ assignments in $\Omega$, too few for their signatures to agree on $S$. All other vertices of the appended graph are new. Each terminal block is now a clique.
+
+Only deletions will be made to $S$. Any surviving $\sigma$ indexes a coordinate in every power appended so far. Projection to that coordinate on each copy gives consistent colors on their shared terminals and hence a proper $k$-coloring of the entire graph. The explorer can therefore present these successive unions.
+
+We next determine which assignments can be excluded by an answer. Choose any labeling $c:T\to[m]$ of the answer. Define $B(c)\subseteq\Omega$ to consist of those $\sigma$ for which there is an injection $\phi:[k]\to[m]$ such that, on every chosen terminal $v$,
+\[
+       c(v)=\phi(a)\quad\Longrightarrow\quad \sigma(v)=a .
+\]
+
+\noindent This set depends only on the partition, since a permutation of $[m]$ can be applied to $\phi$ as well. Apply \textbf{Lemma~\ref{decode}} to an extension of the answer on the newest power. By \eqref{pin}, at least one element of $S$ lies in $B(c)$.
+
+For a fixed $\phi$, every block contains at least $b-s=d$ terminals with colors in its image. They have distinct colors because the block is a clique. Thus at least $d$ specified positions per block have prescribed distinct symbols. Each block allows at most $(k-d)_{b-d}$ assignments. Taking the union over injections gives
+\[
+    |B(c)|\le (m)_k\,((k-d)_{b-d})^r
+       =\frac{(m)_k}{((k)_d)^r}|\Omega|.
+\]
+Delete $B(c)$ from $S$ and repeat while $|S|>|\Omega|/k$. Since $S\cap B(c)\ne\varnothing$ before the deletion, $S$ strictly decreases. Moreover, the same partition cannot occur on a later power, since all later index sets are disjoint from $B(c)$. If the last deletion empties $S$, no further power is required. The last graph presented was $k$-colorable when it was built and can be retained indefinitely.
+
+The deletions cover at least $(1-1/k)|\Omega|$ assignments. Dividing by the upper bound on $|B(c)|$ gives the lower bound in \eqref{bounds}, completing the proof of \textbf{Theorem~\ref{rate}}.
+\end{proof}
+
+\Needspace{25\baselineskip}
+For example, when $k=3$ and $m=4$, take blocks of size three. Each block is a triangle, and only one of the four output colors lies outside the image of $\phi$. Knowing $\phi$ fixes at least two positions and so determines the whole permutation on each triangle. There are at most $(4)_3=24$ possible injections, irrespective of the number of triangles. In particular,
+\[
+    \frac{6^{\lfloor n/3\rfloor}}{36}
+       \le A_{3,4}(n)\le \left(1+\binom n2\right)6^{n/3}.
+\]
+One more color gives $A_{3,5}(n)\le 1+\binom n2+\binom n3$. The precise polynomial order at the transition is left open.
+
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{9}
+\setlength{\itemsep}{4pt}\setlength{\parskip}{0pt}
+\bibitem{BG} R. Beigel and W. I. Gasarch, \href{https://www.cs.umd.edu/~gasarch/papers/map.pdf}{The mapmaker's dilemma}, \emph{Discrete Appl. Math.} \textbf{34} (1991), 37--48. See Sections 3 and 7 in the authors' version.
+\bibitem{BrG} J. Brakensiek and V. Guruswami, \Doi{10.4230/LIPIcs.CCC.2016.14}{New hardness results for graph and hypergraph colorings}, \emph{31st Computational Complexity Conference}, LIPIcs \textbf{50} (2016), 14:1--14:27.
+\bibitem{FHM} J. Fox, X. He and F. Manners, \href{https://arxiv.org/abs/1712.06067}{A proof of Tomescu's graph coloring conjecture}, \emph{J. Combin. Theory Ser. B} \textbf{136} (2019), 204--221.
+\JT{17}{Problem~17.13, p.~270}
+\end{thebibliography}
+\end{document}
